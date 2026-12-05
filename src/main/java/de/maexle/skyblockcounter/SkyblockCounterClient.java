@@ -34,11 +34,11 @@ public class SkyblockCounterClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (toggleHudKey.isDown()) {
+            while (toggleHudKey.consumeClick()) {
                 boolean currentVisible = SkyblockCounterService.isGuiVisible();
                 SkyblockCounterService.setGuiVisible(!currentVisible);
             }
-            while (openConfigKey.isDown()) {
+            while (openConfigKey.consumeClick()) {
                 if (client.gui.screen() == null) {
                     client.gui.setScreen(new SkyblockCounterConfigScreen(null));
                 }
